@@ -35,11 +35,11 @@ Workflow for turning Obsidian, Claude, and the Model Context Protocol (MCP) into
 ### Frameworks
 - [The 2026 Frontier Model Guide](https://github.com/VeritasPlaybook/playbook/blob/main/frameworks/The-2026-Frontier-Model-Guide.md)
 
-### General Research
-*Coming soon. Adding guides as questions come up.*
+### [Concepts](./concepts/)
+Research and ideas I'm exploring, each as a standalone, fully sourced page.
 
-### [Productivity](./productivity/)
-*Coming soon. Currently thinking about workflow optimization and time management systems.*
+- [Can AI break crypto?](https://veritasplaybook.github.io/playbook/concepts/quantum-ai-crypto/) What's real, what's rumour, and what it means for banks and your messages
+- [Interlocking](https://veritasplaybook.github.io/playbook/concepts/interlocking/) How AI agents working for different teams can share without colliding
 
 ## 💡 Approach
 

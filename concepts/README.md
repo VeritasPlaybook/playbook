@@ -1,0 +1,10 @@
+# Concepts
+
+Research and ideas I'm exploring. Each one is a standalone page with every claim sourced and labelled, so you can decide how much weight to put on it.
+
+GitHub shows each page's `index.html` as code. Use the links below to read them as pages.
+
+| Page | What it's about |
+| --- | --- |
+| [Can AI break crypto?](https://veritasplaybook.github.io/playbook/concepts/quantum-ai-crypto/) ([folder](./quantum-ai-crypto/)) | Whether AI or quantum computers can break the cryptography behind Bitcoin, banks and messaging apps: what's real, what's rumour, and what to do about it. |
+| [Interlocking](https://veritasplaybook.github.io/playbook/concepts/interlocking/) ([folder](./interlocking/)) | How AI agents working for different teams can share without colliding, borrowing the railway interlocking idea. |
