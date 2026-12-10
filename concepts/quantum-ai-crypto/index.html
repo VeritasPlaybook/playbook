@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can AI break crypto</title>
+<meta name="claude:search" content="A long-read explainer on whether AI or quantum computers can break the cryptography behind Bitcoin, banks and messaging apps. It covers what has actually been shown, what is rumour, exposed coins, government deadlines and what readers can do, with labelled evidence and a full source list. Styled like a crypto magazine feature in black and Bitcoin gold.">
+<meta name="description" content="Nobody has broken Bitcoin's math. Not AI, not a quantum computer. What has actually been shown, what is rumour, and what it means for crypto, banks and your messages.">
+<meta property="og:title" content="Can AI break crypto?">
+<meta property="og:description" content="What's real, what's rumour, and what it means for banks and your messages.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* VOICE  document to read, written like a long-read feature in a crypto magazine
+   IDEA   a printed magazine spread: masthead, big headline, standfirst, a gold minted cover image
+   PICTURE the lock: a gold stamp and its wax seal, easy one way, impossibly hard the other, with the two ways in
+   COLOUR fixed night palette: warm black ground, Bitcoin gold and orange, warm off-white ink
+   TYPE   Archivo 800 for headlines and labels, Source Serif 4 for body text
+   LAYOUT masthead, headline across the top, the lock as a full-width band beneath; one reading column with figures that break wide */
+:root{color-scheme:dark;--bg:#0e0c09;--panel:#17140f;--panel2:#1f1a12;--ink:#f3ede1;--ink2:#d2c8b6;--mute:#a0957f;--line:#332c21;--gold:#f2b134;--orange:#f7931a;--pale:#ffe2a3;--red:#ef6a55}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+a{color:var(--pale);text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3,.sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#15110b,var(--bg))}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.brand{font:800 18px Archivo,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--pale),var(--gold) 45%,#a8640a);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.kicker{font:600 14px Archivo,sans-serif;color:var(--mute)}
+.hero{padding-block:clamp(36px,6vw,72px) 0}
+.sect-label{font:600 15px Archivo,sans-serif;color:var(--orange);margin:0 0 14px}
+h1{font-weight:800;font-size:clamp(36px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0;max-width:17ch;text-wrap:balance}
+.dek{font-size:clamp(19px,2.1vw,23px);line-height:1.45;color:var(--ink2);max-width:60ch;margin:22px 0 0}
+.meta{font:500 14px Archivo,sans-serif;color:var(--mute);margin-top:20px;display:flex;gap:6px 14px;flex-wrap:wrap}
+</style>
+<header class="mast"><div class="wrap">
+<a class="brand" href="https://github.com/VeritasPlaybook/playbook"><i aria-hidden="true"></i>Veritas Playbook</a>
+<span class="kicker">Concepts</span>
+</div></header>
+
+<header class="hero wrap">
+<h1>Can AI break crypto?</h1>
+<p class="dek">What's real, what's rumour, and what it means for Bitcoin, for banks and for the apps you message on.</p>
+<div class="meta"><span>Veritas Playbook · Concepts · December 9, 2026</span><span>About 15 minutes to read</span></div>
+</header>
+
+<style>
+.lockfig{margin:8px 0 22px;padding:22px 18px;background:radial-gradient(120% 140% at 50% 0%,#2a1f0c 0%,var(--panel) 70%);border:1px solid var(--line);border-radius:12px}
+.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2.5vw,32px)}
+.node{text-align:center}
+.node svg{width:min(100%,150px);height:auto;display:block;margin:0 auto}
+.node b{display:block;font:800 18px Archivo,sans-serif;margin-top:8px}
+.node span{display:block;font:500 14px Archivo,sans-serif;color:var(--mute)}
+.path{display:flex;flex-direction:column;gap:26px}
+.arrow{position:relative;padding-top:14px}
+.arrow::before{content:"";position:absolute;left:0;right:12px;top:0;height:3px;background:var(--gold);border-radius:2px}
+.arrow::after{content:"";position:absolute;right:0;top:-6px;border:7.5px solid transparent;border-left:12px solid var(--gold)}
+.arrow.back::before{left:12px;right:0;background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 16px)}
+.arrow.back::after{right:auto;left:0;border-left:7.5px solid transparent;border-right:12px solid var(--red)}
+.arrow p{margin:0;font:600 16px/1.35 Archivo,sans-serif;color:var(--ink)}
+.arrow small{display:block;font:500 14px/1.4 Archivo,sans-serif;color:var(--mute);margin-top:2px}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 8px}
+.route:hover{border-color:var(--gold)}
+.route{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.route .n{grid-row:span 3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 18px Archivo,sans-serif;color:#1a1206;background:var(--gold)}
+.route h3{margin:0;font-size:19px;line-height:1.25}
+.route p{margin:0;font:500 15px/1.45 Archivo,sans-serif;color:var(--ink2)}
+.status{justify-self:start;font:600 13px Archivo,sans-serif;padding:3px 10px;border-radius:999px;border:1px solid var(--red);color:#ffb3a6;margin-top:6px}
+.tldr{margin:0 0 18px;padding:16px 20px;border-left:4px solid var(--orange);background:var(--panel);border-radius:0 10px 10px 0;font-size:18px;color:var(--ink)}
+.tldr b{font-family:Archivo,sans-serif;color:var(--orange)}
+@media(max-width:700px){.lock{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.path{grid-column:1/-1;grid-row:2}.routes{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.toc{position:sticky;top:0;z-index:5;background:rgba(14,12,9,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+@media(max-width:900px){.toc{position:static}}
+.toc .scroll{display:flex;gap:6px;padding-block:10px;overflow-x:auto;scrollbar-width:thin}
+.toc a{flex:none;font:600 14px Archivo,sans-serif;color:var(--ink2);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.toc a:hover{color:#1a1206;background:var(--gold);border-color:var(--gold)}
+.body{display:grid;grid-template-columns:minmax(0,1fr);padding-block:clamp(36px,5vw,64px) 32px}
+.col{width:100%}
+.body section{width:100%;padding-top:clamp(28px,4vw,48px)}
+.body h2{font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;max-width:22ch;text-wrap:balance}
+.body h2::before{content:"";display:block;width:56px;height:4px;background:var(--gold);margin-bottom:16px;border-radius:2px}
+.body h3{font-size:21px;line-height:1.25;margin:28px 0 8px}
+.body p{margin:0 0 16px;color:var(--ink2)}
+.body p strong,.body li strong{color:var(--ink);font-family:Archivo,sans-serif;font-weight:600}
+.body ul{margin:0 0 18px;padding-left:1.2em;color:var(--ink2)}
+.body li{margin-bottom:10px}
+.body li::marker{color:var(--gold)}
+.drop::first-letter{float:left;font:800 64px/.9 Archivo,sans-serif;color:var(--gold);margin:6px 10px 0 0}
+.ref{font:600 13px Archivo,sans-serif;text-decoration:none;color:var(--gold);white-space:nowrap}
+.tag{font:600 12.5px Archivo,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.tag.me{color:var(--orange);border-color:color-mix(in srgb,var(--orange) 50%,transparent)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-size:16px;color:var(--ink2)}
+.note p{margin:0}
+.note b{color:var(--ink);font-family:Archivo,sans-serif}
+.pull{margin:28px 0;padding:6px 0 6px 22px;border-left:4px solid var(--orange);font:800 clamp(22px,2.6vw,28px)/1.25 Archivo,sans-serif;color:var(--ink);max-width:28ch}
+</style>
+<nav class="toc" aria-label="Sections"><div class="wrap"><div class="scroll">
+<a href="#summary">Summary</a><a href="#lock">The lock</a><a href="#quantum">Quantum</a><a href="#ai">AI</a><a href="#crypto">Crypto</a><a href="#moving">Who's moving</a><a href="#banks">Banks</a><a href="#messages">Messages</a><a href="#do">What to do</a><a href="#thoughts">My thoughts</a><a href="#sources">Sources</a>
+</div></div></nav>
+
+<main class="body wrap">
+<div class="col">
+<p class="drop">A few friends I know that are still in the blockchain world have been asking me the same thing lately. Can AI crack crypto? Some of them saw a headline about an AI lab breaking Bitcoin, some saw Google's quantum paper, and a couple saw both and figured it was one story.</p>
+<p>It isn't. There are two different threats getting mashed together. One is real and slow, the other is a maybe. So I pulled the research into one place: what has actually been shown, what is rumour, and what it means for crypto, for banks, and for the apps you message on.</p>
+<p class="tldr"><b>TLDR;</b> nobody has broken Bitcoin's math. Not AI, not a quantum computer. But the date everyone is planning around keeps getting closer, and the people who run the internet and the banks are already moving.</p>
+<div class="note"><p><b>A note before you start.</b> The views here are my own and have nothing to do with my employer. Everything comes from public papers, government documents and company posts, read up to December 5, 2026. Some of it is preprints (posted before peer review) and some is companies talking about themselves, and each claim is labelled. Where I'm reasoning rather than reporting, I say so. This is research, not investment or security advice. The method and every source are at the bottom.</p></div>
+
+<section id="summary">
+<h2>High level summary</h2>
+<ul>
+<li><strong>Nothing has been broken.</strong> No AI and no quantum computer has cracked a Bitcoin key, or the encryption your bank or your messages rely on. Every "AI cracked Bitcoin" story so far has been rumour or a misread.</li>
+<li><strong>There are two threats, and they're different.</strong> A big enough quantum computer running a known recipe (Shor's algorithm) could break today's public key math, but nobody has built one. The AI worry is different: that AI discovers a brand new math shortcut. Nobody has shown one.</li>
+<li><strong>The quantum bar dropped a lot this year.</strong> Google's March 2026 paper puts it at under 500,000 physical qubits, roughly 20 times fewer than older estimates <a class="ref" href="#s1">[1]</a>. Today's machines have hundreds <a class="ref" href="#s5">[5]</a>.</li>
+<li><strong>The only real AI codebreaking result so far hit the new locks, not the old ones.</strong> Anthropic's late November papers found a faster attack on the math behind the new post-quantum standards, but only at key sizes far bigger than anyone uses <a class="ref" href="#s10">[10]</a><a class="ref" href="#s11">[11]</a>.</li>
+<li><strong>About a third of all Bitcoin has its lock showing.</strong> 6.26 million BTC sits behind public keys already visible on the blockchain <a class="ref" href="#s14">[14]</a>. Coins in a modern address that has never been spent from are in better shape.</li>
+<li><strong>Governments have set dates.</strong> The US wants its most important federal systems on post-quantum encryption by the end of 2030 and signatures by the end of 2031 <a class="ref" href="#s22">[22]</a>. Banking regulators point at 2030 to 2035 <a class="ref" href="#s33">[33]</a><a class="ref" href="#s35">[35]</a><a class="ref" href="#s36">[36]</a>.</li>
+<li><strong>Your messages are mostly ahead of this.</strong> Signal and iMessage already use post-quantum encryption, and so does most browser traffic through Cloudflare <a class="ref" href="#s24">[24]</a><a class="ref" href="#s30">[30]</a><a class="ref" href="#s31">[31]</a><a class="ref" href="#s32">[32]</a>.</li>
+</ul>
+</section>
+
+<style>
+.tw{overflow-x:auto;margin:6px 0 20px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font:500 15px/1.45 Archivo,sans-serif}
+th{text-align:left;font-weight:600;color:var(--mute);background:var(--panel);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink);font-weight:600}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+<section id="evidence">
+<h2>The type of evidence on this page</h2>
+<div class="tw"><table class="stack">
+<thead><tr><th>Label</th><th>What it means</th><th>How much weight to put on it</th></tr></thead>
+<tbody>
+<tr><td>Primary</td><td>The original paper, filing or government document</td><td>Full weight</td></tr>
+<tr><td>Peer reviewed</td><td>Published after other researchers checked it</td><td>High</td></tr>
+<tr><td>Preprint</td><td>A paper posted before other researchers checked it</td><td>Take it seriously, but it could still change</td></tr>
+<tr><td>Vendor</td><td>A company talking about itself</td><td>A claim, not a fact. Grain of salt</td></tr>
+<tr><td>News / Expert opinion</td><td>Reporting, or a named expert's view</td><td>Context, with a grain of salt</td></tr>
+<tr><td>My arithmetic</td><td>Math I did from the sourced numbers</td><td>Check it yourself, the inputs are cited</td></tr>
+<tr><td>My judgment</td><td>My own call, where no paper or source gives the answer</td><td>Weigh it against your own view</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="lock">
+<h2>Intro: how the lock works</h2>
+<p>Think of a wax seal. You have a stamp only you own. Anyone can look at the seal and check it came from your stamp, but nobody can rebuild the stamp from the seal. That's basically how a Bitcoin signature works. The seal is your public key, the stamp is your private key.</p>
+<figure class="lockfig" aria-label="How the lock works">
+<div class="lock">
+<div class="node">
+<svg viewBox="0 0 200 200" role="img" aria-label="A gold stamp: your private key">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a3"/><stop offset=".5" stop-color="#f2b134"/><stop offset="1" stop-color="#9a5c07"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a08"/><stop offset=".45" stop-color="#f2b134"/><stop offset="1" stop-color="#6b3f06"/></linearGradient></defs>
+<ellipse cx="100" cy="182" rx="62" ry="9" fill="#000" opacity=".45"/>
+<rect x="44" y="134" width="112" height="40" rx="8" fill="url(#g2)"/>
+<rect x="44" y="134" width="112" height="9" rx="4" fill="#ffe2a3" opacity=".55"/>
+<path d="M78 134 C78 110 86 102 86 84 L114 84 C114 102 122 110 122 134 Z" fill="url(#g2)"/>
+<circle cx="100" cy="58" r="34" fill="url(#g1)"/>
+<path d="M76 46 A28 28 0 0 1 116 32" stroke="#fff6dc" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+</svg>
+<b>Your stamp</b><span>Private key, only you hold it</span>
+</div>
+<div class="path">
+<div class="arrow"><p>Making a seal: a split second</p><small>And anyone can check it came from your stamp</small></div>
+<div class="arrow back"><p>Working out the stamp from the seal: practically impossible</p><small>The step count is in the paragraph below</small></div>
+</div>
+<div class="node">
+<svg viewBox="0 0 200 200" role="img" aria-label="A gold wax seal: your public key">
+<defs><radialGradient id="g3" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#e08a12"/><stop offset="1" stop-color="#7d4205"/></radialGradient></defs>
+<ellipse cx="100" cy="182" rx="66" ry="9" fill="#000" opacity=".45"/>
+<path id="wax" d="M100 22 C116 20 120 30 134 30 C150 32 150 46 162 54 C174 64 168 76 174 90 C180 106 170 114 170 128 C168 144 154 146 146 158 C136 170 122 166 108 174 C94 180 84 170 70 168 C54 166 50 152 40 142 C28 130 34 118 28 104 C22 88 34 78 36 64 C40 48 54 46 64 36 C76 24 86 24 100 22 Z" fill="url(#g3)"/>
+<circle cx="100" cy="98" r="50" fill="none" stroke="#7d4205" stroke-width="4" opacity=".7"/>
+<circle cx="100" cy="98" r="50" fill="none" stroke="#ffe2a3" stroke-width="1.5" opacity=".6" transform="translate(-1.5 -1.5)"/>
+<circle cx="100" cy="86" r="12" fill="#7d4205"/>
+<path d="M93 92 L88 120 L112 120 L107 92 Z" fill="#7d4205"/>
+<path d="M60 56 A50 50 0 0 1 96 40" stroke="#fff3d2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+</svg>
+<b>Your seal</b><span>Public key, visible to everyone</span>
+</div>
+</div>
+</figure>
+<p>Stamp to seal takes a split second. Seal back to stamp, with the best known method on a normal computer, takes about 2<sup>127.8</sup> steps on the curve Bitcoin uses <a class="ref" href="#s2">[2]</a> <span class="tag">Primary</span>. That's roughly 300 trillion trillion trillion steps <span class="tag me">My arithmetic</span>. The biggest key of this kind anyone has cracked the normal way is 114 bits <a class="ref" href="#s3">[3]</a>. Bitcoin's are 256, and every extra bit doubles the work, so that record isn't even close.</p>
+<p>Banks, websites and messaging apps lean on the same family of math (RSA and elliptic curves) to agree on secret keys and to sign things. So "can AI break crypto" really means: can anyone rebuild the stamp from the seal?</p>
+<p>There are two ways that could happen.</p>
+<div class="routes">
+<a class="route" href="#quantum"><span class="n">1</span><h3>A quantum computer</h3><p>Shor's algorithm turns seal to stamp into a solvable problem, but it needs a machine nobody has built. Best estimate: under 500,000 physical qubits. Today: hundreds.</p><span class="status">Not built yet</span></a>
+<a class="route" href="#ai"><span class="n">2</span><h3>An AI math shortcut</h3><p>AI doing real math research and finding a way back from seal to stamp that nobody has found before. Taken seriously by some researchers, disputed by others.</p><span class="status">None shown</span></a>
+</div>
+</section>
+
+<style>
+.meter{margin:22px 0 24px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-family:Archivo,sans-serif}
+.meter h3{margin:0 0 4px;font-size:18px}
+.meter .sub{margin:0 0 14px;font:500 14px/1.45 Archivo,sans-serif;color:var(--mute)}
+.mrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:10px}
+.mrow .lab{font:600 14px/1.3 Archivo,sans-serif;color:var(--ink2)}
+.bar{height:18px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.bar i.dim{background:color-mix(in srgb,var(--gold) 45%,var(--panel2))}
+.mrow .v{font:800 15px Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+@media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mrow .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="quantum">
+<h2>Threat one: a quantum computer</h2>
+<p>We've known since 1994 that a big enough quantum computer running Shor's algorithm turns seal back to stamp into a solvable problem. The catch has always been "big enough."</p>
+<ul>
+<li><strong>What's needed, per Google (March 2026):</strong> under 1,200 error corrected qubits (qubits that catch and fix their own mistakes, each one built from many physical qubits) and under 90 million operations, which works out to under 500,000 physical qubits running for minutes per key <a class="ref" href="#s1">[1]</a> <span class="tag">Preprint; Google lists it as published in PRX Quantum</span>. Google released the circuit only as a zero knowledge proof, a proof that it exists without showing it, so outsiders can't inspect it directly.</li>
+<li><strong>A second route (Caltech and Oratomic, March 2026):</strong> machines built from individual atoms. About 10,000 atom qubits in theory, and a 256 bit curve in a few days with 26,000 <a class="ref" href="#s4">[4]</a> <span class="tag">Preprint, theoretical</span>.</li>
+<li><strong>Where real hardware is:</strong> hundreds of qubits, with small error correction demos. Nobody has run Shor's algorithm on an error corrected machine yet <a class="ref" href="#s5">[5]</a> <span class="tag">Expert opinion</span>. IBM is aiming for 200 error corrected qubits by 2029 <a class="ref" href="#s6">[6]</a> <span class="tag">Vendor</span>, which would still be about six times short of 1,200 <span class="tag me">My arithmetic</span>.</li>
+<li><strong>What experts think:</strong> a 2025 survey of 26 experts put 28 to 49% on a code breaking quantum computer within 10 years, and 51 to 70% within 15 <a class="ref" href="#s7">[7]</a> <span class="tag">Primary</span>. That survey was done before the March papers came out, so it's probably already out of date <span class="tag me">My judgment</span>.</li>
+<li><strong>The faster voices:</strong> Justin Drake, an Ethereum Foundation researcher, gives at least a 10% chance by 2032 <a class="ref" href="#s8">[8]</a>, though he co-wrote the Google paper. Caltech's president expects fault tolerant quantum systems in five to seven years <a class="ref" href="#s9">[9]</a> <span class="tag">News</span>.</li>
+</ul>
+<div class="meter" role="figure" aria-label="Error corrected qubits: needed versus IBM's 2029 target">
+<h3>The gap in error corrected qubits</h3>
+<p class="sub">What Google says breaking a Bitcoin key needs, against the biggest machine IBM has promised for 2029.</p>
+<div class="mrow"><span class="lab">Needed (Google) <a class="ref" href="#s1">[1]</a></span><span class="bar"><i style="width:100%"></i></span><span class="v">1,200</span></div>
+<div class="mrow"><span class="lab">IBM target, 2029 <a class="ref" href="#s6">[6]</a></span><span class="bar"><i class="dim" style="width:16.7%"></i></span><span class="v">200</span></div>
+</div>
+<p>That's about 20 times fewer qubits than the older estimates <a class="ref" href="#s1">[1]</a>, which is a big jump for one year. And I couldn't find a single 2026 paper pushing back on the new numbers.</p>
+<p><strong>Fast versus slow machines matter for crypto.</strong> Google's style of machine could crack a key in minutes. That's fast enough to grab a transaction while it's still waiting to confirm, and redirect the coins somewhere else <a class="ref" href="#s1">[1]</a>. The atom machines take days, so they can only go after coins whose public key is already showing.</p>
+</section>
+
+<section id="ai">
+<h2>Threat two: AI finding a shortcut</h2>
+<p>This is the one my friends were actually asking about.</p>
+<p><strong>The rumours first.</strong> In July 2025 about 70,000 BTC moved out of wallets that had sat still for 14 years, and an influencer claimed AI was cracking keys <a class="ref" href="#s12">[12]</a> <span class="tag">News</span>. It wasn't. Another viral post bragged that an AI worked out a public key from a private key in under a second, which is the easy direction, like pressing the stamp. And the late November rumour that an AI lab had cracked Bitcoin came with no forged signature, no stolen key, nothing <a class="ref" href="#s13">[13]</a> <span class="tag">News</span>.</p>
+<p><strong>The serious version is different.</strong> It isn't AI "learning" your key. It's AI doing actual math research and finding a shortcut nobody has found before.</p>
+<ul>
+<li><strong>Justin Drake, October 7, 2026:</strong> told the industry to start calmly planning "bunker mode" and to brace for Bitcoin and Ethereum's signature math breaking, in the worst case in months rather than years <a class="ref" href="#s15">[15]</a>. His trigger was OpenAI's new math results. OpenAI's own announcement lists no cryptography result at all <a class="ref" href="#s16">[16]</a> <span class="tag">Primary</span>.</li>
+<li><strong>Matthew Green, a Johns Hopkins cryptographer:</strong> put about a 15% chance on the world functionally losing confidence in today's public key encryption <a class="ref" href="#s17">[17]</a> <span class="tag">Expert opinion</span>. He cited no specific attack.</li>
+<li><strong>Scott Aaronson:</strong> said he was "virtually certain" OpenAI and Anthropic were sitting on codebreaking results, based on unnamed sources <a class="ref" href="#s18">[18]</a> <span class="tag">News</span>.</li>
+</ul>
+<p><strong>What AI actually did.</strong> Anthropic published four theoretical papers in late November. One gives a faster attack on the lattice math behind ML-KEM and ML-DSA, the new standards meant to replace today's locks, but only at key sizes far larger than anyone uses. At real sizes it is slower than known methods, and Anthropic says it has no practical effect. Reviewers called the resources it needs "galactic," while also expecting the attack could improve <a class="ref" href="#s10">[10]</a><a class="ref" href="#s11">[11]</a> <span class="tag">News</span>. Nothing in it touches elliptic curves or RSA.</p>
+<p class="pull">Which is kind of ironic. The first real dent AI made was in the replacement lock, not the old one.</p>
+<p><span class="tag me">My judgment</span></p>
+<p><strong>The pushback.</strong> Coinbase's head of cryptography, Yehuda Lindell, called Drake's post fear mongering <a class="ref" href="#s19">[19]</a>. Surrey's Alan Woodward says AI is good at finding bugs in code, not new underlying math <a class="ref" href="#s17">[17]</a>. MIT's Vinod Vaikuntanathan said some of the online claims were blown up and others flat out wrong <a class="ref" href="#s11">[11]</a> <span class="tag">Expert opinion</span>.</p>
+<p><strong>My judgment:</strong> both of these are true at once. Bitcoin's security rests on nobody having found a shortcut, not on a proof that none exists, so it can't be ruled out. And so far, nobody has shown one.</p>
+</section>
+
+<style>
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--panel2);margin:4px 0 12px}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 14px/1.4 Archivo,sans-serif;color:var(--ink2);margin:0}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;margin:8px 0 22px}
+.chain{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:500 15px/1.45 Archivo,sans-serif;color:var(--ink2)}
+.chain b{display:block;font:800 17px Archivo,sans-serif;color:var(--ink);margin-bottom:4px}
+.chain em{display:block;font-style:normal;color:var(--gold);font-weight:600;margin-bottom:6px}
+</style>
+<section id="crypto">
+<h2>What it means for crypto</h2>
+<div class="meter" role="figure" aria-label="Share of Bitcoin supply with exposed public keys">
+<h3>About a third of Bitcoin has its seal showing</h3>
+<p class="sub">Share of all Bitcoin, by how exposed its public key is <a class="ref" href="#s14">[14]</a>. Shares worked out from the 6.26 million BTC and 31.2% figures <span class="tag me">My arithmetic</span>.</p>
+<div class="stackbar"><i style="width:21.6%;background:var(--orange)"></i><i style="width:9.6%;background:var(--gold)"></i><i style="width:68.8%;background:var(--panel2)"></i></div>
+<p class="legend"><span><i style="background:var(--orange)"></i>Exposed by reusing addresses: 4.33M BTC</span><span><i style="background:var(--gold)"></i>Exposed in other ways: 1.93M BTC</span><span><i style="background:var(--panel2);border:1px solid var(--line)"></i>Key still hidden: the rest</span></p>
+</div>
+<ul>
+<li><strong>How much is exposed:</strong> 6.26 million BTC, 31.2% of supply, sits behind public keys already visible, and 4.33 million of that comes from reusing addresses <a class="ref" href="#s14">[14]</a> <span class="tag">Analytics firm, via news</span>. Around 1.1 million BTC linked to Satoshi sits in very old addresses with keys showing since day one <a class="ref" href="#s20">[20]</a> <span class="tag">News</span>.</li>
+<li><strong>How much could move markets:</strong> CoinShares counts only about 10,200 BTC sitting in amounts big enough to cause real disruption <a class="ref" href="#s21">[21]</a> <span class="tag">Analyst</span>. Both numbers are fair, they just measure different things <span class="tag me">My judgment</span>.</li>
+<li><strong>Mining is not the problem.</strong> A quantum computer would mine at about 0.25 TH/s against about 110 TH/s for one ordinary mining machine <a class="ref" href="#s20">[20]</a> <span class="tag">citing Google's analysis</span>.</li>
+<li><strong>The trade off that gets less attention:</strong> post-quantum signatures are a lot bigger. ML-DSA signatures run over 2,400 bytes against about 64 today, which means higher fees or fewer transactions per block <a class="ref" href="#s29">[29]</a> <span class="tag">News summary of an industry advisory board report</span>.</li>
+<li><strong>Markets:</strong> Bernstein calls it a manageable upgrade cycle, not an existential risk, with three to five years to prepare <a class="ref" href="#s23">[23]</a> <span class="tag">Analyst</span>.</li>
+</ul>
+<h3>What the chains are doing</h3>
+<div class="chains">
+<div class="chain"><b>Bitcoin</b><em>First step merged</em>BIP-360 (a Bitcoin Improvement Proposal for a new address type that keeps keys hidden) is merged as a first step. A separate proposal to freeze vulnerable coins, BIP-361, has split the community <a class="ref" href="#s20">[20]</a>.</div>
+<div class="chain"><b>Ethereum</b><em>Target: December 2029</em>Aiming to be "quantum resistant" by December 2029, a target rather than a promise <a class="ref" href="#s25">[25]</a> <span class="tag">Primary</span>.</div>
+<div class="chain"><b>XRP Ledger</b><em>Target: 2028</em>Targeting a full move no later than 2028 <a class="ref" href="#s26">[26]</a> <span class="tag">Vendor</span>.</div>
+<div class="chain"><b>Algorand</b><em>Live in 2026</em>Post-quantum accounts live on mainnet in 2026 <a class="ref" href="#s27">[27]</a> <span class="tag">Vendor</span>.</div>
+<div class="chain"><b>Solana</b><em>Opt in for now</em>An opt in vault for now, with a plan to move if the threat becomes credible <a class="ref" href="#s28">[28]</a> <span class="tag">Vendor</span>.</div>
+</div>
+</section>
+
+<style>
+.tl{margin:18px 0 24px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-family:Archivo,sans-serif}
+.tl h3{margin:0 0 4px;font-size:18px}
+.tl .sub{margin:0 0 12px;font:500 14px/1.45 Archivo,sans-serif;color:var(--mute)}
+.axis,.trow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center}
+.axis .ticks{position:relative;height:20px;font:500 13px Archivo,sans-serif;color:var(--mute)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.trow{padding:7px 0;border-top:1px solid var(--line)}
+.trow .who{font:600 14px/1.3 Archivo,sans-serif;color:var(--ink2)}
+.trow .lane{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.trow .lane i{position:absolute;top:4px;height:14px;border-radius:7px;background:var(--gold)}
+.trow .lane b{position:absolute;top:2px;width:18px;height:18px;border-radius:50%;background:var(--orange);transform:translateX(-50%);box-shadow:0 0 0 3px var(--panel)}
+@media(max-width:520px){.axis,.trow{grid-template-columns:minmax(0,1fr)}.axis .lab{display:none}}
+</style>
+<section id="moving">
+<h2>Why governments and big tech are moving now</h2>
+<p><strong>Harvest now, decrypt later.</strong> Someone records your encrypted traffic today, files it away, and opens it in 2033 when the hardware exists. That's why encryption has to move now, while signatures, the thing crypto depends on, have a little more runway <a class="ref" href="#s24">[24]</a> <span class="tag">Vendor</span>.</p>
+<ul>
+<li><strong>United States:</strong> Executive Order 14412, signed June 22, 2026, gives high value federal systems until December 31, 2030 for post-quantum encryption keys and December 31, 2031 for signatures. A proposed rule for federal contractors is due around now <a class="ref" href="#s22">[22]</a> <span class="tag">Primary</span>.</li>
+<li><strong>Google:</strong> moved its own deadline to 2029, pointing to progress in hardware, error correction and the estimates of what it takes to break encryption <a class="ref" href="#s24">[24]</a> <span class="tag">Vendor</span>.</li>
+<li><strong>Cloudflare:</strong> also targeting 2029, citing the Google and Oratomic research <a class="ref" href="#s30">[30]</a> <span class="tag">Vendor</span>.</li>
+<li><strong>My judgment:</strong> no official document says the executive order was caused by the March papers. The timing lines up, and that's all I can say.</li>
+</ul>
+<div class="tl" role="figure" aria-label="Post-quantum deadlines from 2026 to 2035">
+<h3>Everyone's deadline lands between 2028 and 2035</h3>
+<p class="sub">Dots are target dates; bars are ranges. All are targets or rules from the sources cited in this piece.</p>
+<div class="axis"><span class="lab"></span><div class="ticks"><span style="left:0%">2026</span><span style="left:20%">2028</span><span style="left:40%">2030</span><span style="left:60%">2032</span><span style="left:80%">2034</span></div></div>
+<div class="trow"><span class="who">XRP Ledger <a class="ref" href="#s26">[26]</a></span><span class="lane"><b style="left:20%"></b></span></div>
+<div class="trow"><span class="who">Google, Cloudflare <a class="ref" href="#s24">[24]</a><a class="ref" href="#s30">[30]</a></span><span class="lane"><b style="left:30%"></b></span></div>
+<div class="trow"><span class="who">Ethereum <a class="ref" href="#s25">[25]</a></span><span class="lane"><b style="left:39%"></b></span></div>
+<div class="trow"><span class="who">US federal, keys then signatures <a class="ref" href="#s22">[22]</a></span><span class="lane"><i style="left:49%;width:10%"></i></span></div>
+<div class="trow"><span class="who">EU high risk uses <a class="ref" href="#s36">[36]</a></span><span class="lane"><b style="left:49%"></b></span></div>
+<div class="trow"><span class="who">G7 finance, critical systems <a class="ref" href="#s34">[34]</a></span><span class="lane"><i style="left:40%;width:29%"></i></span></div>
+<div class="trow"><span class="who">Canada's OSFI, all systems <a class="ref" href="#s35">[35]</a></span><span class="lane"><b style="left:90%"></b></span></div>
+</div>
+</section>
+
+<section id="banks">
+<h2>What it means for banks and payments</h2>
+<p>Same problem, but banks have a lot more pieces to move <span class="tag me">My judgment</span>.</p>
+<ul>
+<li><strong>G7 (January 2026):</strong> the G7's financial cyber group, led by the US Treasury and the Bank of England, published a roadmap. It says its timelines aren't binding. Coverage reports 2030 to 2032 as a "challenging but prudent" target for critical systems and 2035 for everything <a class="ref" href="#s33">[33]</a><a class="ref" href="#s34">[34]</a> <span class="tag">Primary; dates via News</span>.</li>
+<li><strong>Canada:</strong> OSFI (Office of the Superintendent of Financial Institutions, the federal bank regulator) notes that guidance generally points to quantum readiness across all systems by 2035 <a class="ref" href="#s35">[35]</a> <span class="tag">Primary</span>.</li>
+<li><strong>EU:</strong> member states start by the end of 2026, high risk uses no later than the end of 2030 <a class="ref" href="#s36">[36]</a> <span class="tag">Primary</span>.</li>
+<li><strong>The reality check:</strong> in a European Banking Authority survey, 66% of banks aimed to move high risk uses by 2030, but only 8% had a plan actually running and 45% were still discussing how to approach it <a class="ref" href="#s37">[37]</a> <span class="tag">News</span>.</li>
+<li><strong>Bank of England:</strong> called an orderly switch an immediate priority for financial stability in its November 26 report <a class="ref" href="#s37">[37]</a> <span class="tag">News</span>.</li>
+<li><strong>Mastercard:</strong> launched a quantum advisory practice on November 18 <a class="ref" href="#s38">[38]</a> <span class="tag">Vendor</span>. Its own 2025 explainer said experts saw no threat for at least 10 to 20 years <a class="ref" href="#s39">[39]</a>. Cautious and urgent at the same time <span class="tag me">My judgment</span>.</li>
+</ul>
+<p><strong>Why payments are slow.</strong> One card payment touches the card, the terminal, the acquirer, the network, the issuer and the central bank's settlement system, and every hop has its own certificates, its own hardware and its own upgrade cycle. The move from magnetic stripes to chip cards took the better part of two decades <a class="ref" href="#s40">[40]</a> <span class="tag">News</span>.</p>
+</section>
+
+<section id="messages">
+<h2>What it means for your messages and the web</h2>
+<p>This is the good news part.</p>
+<ul>
+<li><strong>Signal:</strong> added post-quantum protection to the start of every conversation in 2023, then in October 2025 added a third "ratchet" that keeps refreshing post-quantum keys for the whole conversation. An attacker has to break both the old math and the new math <a class="ref" href="#s31">[31]</a> <span class="tag">Vendor</span>.</li>
+<li><strong>iMessage:</strong> Apple's PQ3 protocol rolled out with iOS 17.4 in early 2024, covering both the first key exchange and the ongoing conversation <a class="ref" href="#s32">[32]</a> <span class="tag">Vendor</span>.</li>
+<li><strong>Apple devices:</strong> in iOS 26, Apple's networking tools turn on quantum secure encryption by default for the apps and services that use them <a class="ref" href="#s32">[32]</a> <span class="tag">Vendor</span>.</li>
+<li><strong>The web:</strong> Cloudflare says over two thirds of browser traffic to its network is already post-quantum encrypted <a class="ref" href="#s30">[30]</a> <span class="tag">Vendor</span>.</li>
+</ul>
+<p>All of these use a hybrid design: the new lock goes on top of the old one, not instead of it. Remember the Anthropic result from earlier. If one of the new locks turns out weaker than expected, the old one is still there. That's exactly why hybrid matters <span class="tag me">My judgment</span>.</p>
+</section>
+
+<section id="do">
+<h2>What you can actually do</h2>
+<p>This is my own take from the research above, not advice <span class="tag me">My judgment</span>.</p>
+<ul>
+<li><strong>If you hold crypto:</strong> don't reuse addresses. Coins in a modern address that has never been spent from are in the safer group for now. When post-quantum address types go live, move your coins over. Ask your exchange what its plan is.</li>
+<li><strong>If you run systems:</strong> find where you use public key encryption, build so you can swap algorithms without a rewrite, move encryption first (harvest now, decrypt later) and signatures next, and ask every vendor for a date.</li>
+<li><strong>Everyone else:</strong> keep Signal, iMessage and your browser updated. That's most of it.</li>
+</ul>
+</section>
+
+<section id="gaps">
+<h2>What I couldn't find measured</h2>
+<ul>
+<li>Whether quantum headlines actually moved crypto prices. Lots of opinions, no study.</li>
+<li>A 2026 paper challenging the March estimates.</li>
+<li>Google's circuit itself. It was published only as a zero knowledge proof.</li>
+<li>Anthropic's own disclosure post. I relied on reporting from MIT Technology Review and BleepingComputer.</li>
+<li>Visa's and SWIFT's 2026 plans.</li>
+<li>How exposed each exchange is. The figures circulating couldn't be checked against the source.</li>
+</ul>
+</section>
+
+<section id="thoughts">
+<h2>My thoughts going forward</h2>
+<p>It's not urgent today, but the date keeps getting closer. Nothing has been broken, and this year's estimates pulled the timeline in, not out.</p>
+<p>Crypto can move quicker than banks, but banks have the incentive and will decide quicker. My guess is the banks probably end up fixing this before crypto can agree on how <span class="tag me">My judgment</span>.</p>
+<p>If a friend in crypto asked me what to do right now: nothing drastic. Don't reuse addresses, and when the new post-quantum address types arrive, move your coins over.</p>
+<p>The question I can't settle is whether crypto agrees on a fix before it's actually needed. Bitcoin has a first step merged, but the bigger fight, like what to do with coins nobody can move, has already split the community.</p>
+<p>What would make me update this: Bitcoin's new address type actually going live, a real jump in quantum hardware, or any real AI cryptography break.</p>
+</section>
+</div>
+
+<style>
+#sources{width:100%;max-width:none}
+#sources .tw{margin-top:8px}
+#sources td:first-child{color:var(--gold);width:3em}
+#sources td{scroll-margin-top:80px}
+#sources tr:target td{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+#sources td a{overflow-wrap:anywhere}
+</style>
+<section id="sources">
+<h2>Methodology and sources</h2>
+<p style="max-width:70ch">Researched December 4 to 5, 2026. Each key number was checked against its original source where one was reachable. Where only news coverage was available, it is labelled.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>#</th><th>Source</th><th>Type</th><th>Used for</th></tr></thead>
+<tbody>
+<tr id="s1"><td>1</td><td><a href="https://arxiv.org/abs/2603.28846">Babbush et al., Google Quantum AI (arXiv 2603.28846)</a>; <a href="https://research.google/pubs/securing-elliptic-curve-cryptocurrencies-against-quantum-vulnerabilities-resource-estimates-and-mitigations-2/">Google Research listing</a></td><td>Preprint, listed as PRX Quantum 7</td><td>Qubit and gate estimates, minutes per key, zero knowledge release</td></tr>
+<tr id="s2"><td>2</td><td><a href="https://safecurves.cr.yp.to/rho.html">SafeCurves, "Cost for rho"</a></td><td>Primary</td><td>2^127.8 steps for secp256k1</td></tr>
+<tr id="s3"><td>3</td><td><a href="https://arxiv.org/pdf/2302.06639">Repetition cat code paper (arXiv 2302.06639)</a></td><td>Preprint</td><td>114 bit classical record</td></tr>
+<tr id="s4"><td>4</td><td><a href="https://arxiv.org/abs/2603.28627">Cain et al., Caltech and Oratomic (arXiv 2603.28627)</a></td><td>Preprint</td><td>10,000 atom qubits, 26,000 for a few days</td></tr>
+<tr id="s5"><td>5</td><td><a href="https://scottaaronson.blog/?p=9665">Scott Aaronson, blog (April 2026)</a></td><td>Expert opinion</td><td>State of hardware</td></tr>
+<tr id="s6"><td>6</td><td><a href="https://newsroom.ibm.com/2025-06-10-IBM-Sets-the-Course-to-Build-Worlds-First-Large-Scale,-Fault-Tolerant-Quantum-Computer-at-New-IBM-Quantum-Data-Center">IBM, Starling announcement (June 10, 2025)</a></td><td>Vendor</td><td>200 logical qubits by 2029</td></tr>
+<tr id="s7"><td>7</td><td><a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/">Global Risk Institute, Quantum Threat Timeline Report 2025</a></td><td>Primary (expert survey)</td><td>28 to 49% in 10 years, 51 to 70% in 15</td></tr>
+<tr id="s8"><td>8</td><td><a href="https://decrypt.co/348754/what-q-day-quantum-threat-bitcoin-explained">Decrypt, "What is Q-Day"</a></td><td>News</td><td>Drake, 10% by 2032</td></tr>
+<tr id="s9"><td>9</td><td><a href="https://decrypt.co/358068">Decrypt, BIP 360 merge</a></td><td>News</td><td>Caltech president, five to seven years</td></tr>
+<tr id="s10"><td>10</td><td><a href="https://technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually">MIT Technology Review (Dec 1, 2026)</a></td><td>News</td><td>Anthropic lattice result and caveats</td></tr>
+<tr id="s11"><td>11</td><td><a href="https://bleepingcomputer.com/news/security/anthropic-cryptography-disclosure-draws-backlash-after-rsa-panic">BleepingComputer, Anthropic disclosure</a></td><td>News</td><td>Anthropic result, Vaikuntanathan</td></tr>
+<tr id="s12"><td>12</td><td><a href="https://www.cryptotimes.io/2025/07/06/ai-tools-have-cracked-bitcoin-private-keys-fact-check/">Crypto Times, fact check (July 2025)</a></td><td>News</td><td>70,000 BTC rumour</td></tr>
+<tr id="s13"><td>13</td><td><a href="https://www.digitaltoday.co.kr/en/view/132153/did-ai-break-bitcoin-rumours-spread-but-no-public-verification">Digital Today, no verified cases</a></td><td>News</td><td>November rumours</td></tr>
+<tr id="s14"><td>14</td><td><a href="https://forklog.com/en/glassnode-assesses-bitcoin-with-exposed-public-keys/">ForkLog, Glassnode exposed keys</a></td><td>Analytics firm, via news</td><td>6.26M BTC, 31.2%, 4.33M from reuse</td></tr>
+<tr id="s15"><td>15</td><td><a href="https://gizmodo.com/cryptographers-urgently-debating-whether-ai-could-break-bitcoins-security-in-months-2000823670">Gizmodo, Drake "bunker mode" (Oct 8, 2026)</a></td><td>News</td><td>Drake quote and date</td></tr>
+<tr id="s16"><td>16</td><td><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/">OpenAI, "Sharing AI progress in mathematics" (Oct 6, 2026)</a></td><td>Primary</td><td>No cryptography result</td></tr>
+<tr id="s17"><td>17</td><td><a href="https://www.csoonline.com/article/4248694/do-ais-mathematical-advances-put-pki-under-threat.html">CSO Online, AI's mathematical advances and PKI</a></td><td>News</td><td>Green 15%, Woodward</td></tr>
+<tr id="s18"><td>18</td><td><a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/amp/">MIT Technology Review (Nov 30, 2026)</a></td><td>News</td><td>Aaronson "virtually certain"</td></tr>
+<tr id="s19"><td>19</td><td><a href="https://www.inc.com/chris-morris/this-researcher-has-a-warning-about-bitcoin-security-its-time-to-plan-for-bunker-mode/91417591">Inc., "Bunker mode"</a></td><td>News</td><td>Lindell</td></tr>
+<tr id="s20"><td>20</td><td><a href="https://postquantum.com/quantum-threat-crypto/bitcoin-quantum-vulnerability/">PostQuantum, Bitcoin's attack surface</a>; <a href="https://postquantum.com/quantum-threat-crypto/quantum-threat-overview/">PostQuantum, overview</a>; <a href="https://www.theblock.co/amp/post/397556/bitcoin-researchers-propose-phased-sunset-of-legacy-signatures-to-address-quantum-risks">The Block, BIP-361</a></td><td>News / analysis</td><td>Satoshi coins, mining figures, BIP-360 and BIP-361</td></tr>
+<tr id="s21"><td>21</td><td><a href="https://www.theblock.co/post/388969/coinshares-says-only-10200-btc-face-real-quantum-risk-pushing-back-on-overblown-estimates">The Block, CoinShares (Feb 8, 2026)</a></td><td>Analyst, via news</td><td>10,200 BTC</td></tr>
+<tr id="s22"><td>22</td><td><a href="https://www.federalregister.gov/documents/2026/06/25/2026-12909/securing-the-nation-against-advanced-cryptographic-attacks">Federal Register, Executive Order 14412</a></td><td>Primary</td><td>2030 and 2031 deadlines, contractor rule</td></tr>
+<tr id="s23"><td>23</td><td><a href="https://cointelegraph.com/news/bitcoin-quantum-risk-3-5-years-bernstein">Cointelegraph, Bernstein (Apr 8, 2026)</a></td><td>Analyst, via news</td><td>Manageable upgrade cycle, three to five years</td></tr>
+<tr id="s24"><td>24</td><td><a href="https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/">Google, "Quantum frontiers may be closer than they appear" (Mar 25, 2026)</a></td><td>Vendor</td><td>2029 deadline, harvest now decrypt later</td></tr>
+<tr id="s25"><td>25</td><td><a href="https://blog.ethereum.org/2026/09/07/protocol-priorities">Ethereum Foundation, "Protocol priorities" (Sept 7, 2026)</a></td><td>Primary</td><td>Quantum resistant by December 2029</td></tr>
+<tr id="s26"><td>26</td><td><a href="https://ripple.com/insights/post-quantum-readiness-on-the-xrp-ledger/">Ripple, XRP Ledger post-quantum readiness</a></td><td>Vendor</td><td>No later than 2028</td></tr>
+<tr id="s27"><td>27</td><td><a href="https://algorand.co/technology/post-quantum">Algorand, post-quantum</a></td><td>Vendor</td><td>Accounts live 2026</td></tr>
+<tr id="s28"><td>28</td><td><a href="https://solana.com/news/quantum-readiness">Solana Foundation, "Quantum readiness" (Apr 27, 2026)</a></td><td>Vendor</td><td>Opt in vault, conditional plan</td></tr>
+<tr id="s29"><td>29</td><td><a href="https://thequantuminsider.com/2026/06/13/quantum-threat-to-crypto-is-not-here-yet-but-coinbase-advisory-board-says-the-time-to-prepare-is-now/">The Quantum Insider, "Quantum Threat to Crypto Is Not Here Yet, but Coinbase Advisory Board Says the Time to Prepare Is Now" (June 13, 2026)</a></td><td>News</td><td>Signature size trade off</td></tr>
+<tr id="s30"><td>30</td><td><a href="https://blog.cloudflare.com/post-quantum-eo-2026">Cloudflare, on the executive order (June 2026)</a></td><td>Vendor</td><td>Two thirds of browser traffic, 2029</td></tr>
+<tr id="s31"><td>31</td><td><a href="https://signal.org/blog/spqr/">Signal, "Signal Protocol and Post-Quantum Ratchets" (Oct 2, 2025)</a>; <a href="https://blog.quarkslab.com/triple-threat-signals-ratchet-goes-post-quantum.html">Quarkslab analysis</a></td><td>Vendor; analysis</td><td>2023 start of conversation, Triple Ratchet 2025</td></tr>
+<tr id="s32"><td>32</td><td><a href="https://security.apple.com/blog/imessage-pq3/">Apple, "iMessage with PQ3"</a>; <a href="https://support.apple.com/en-ca/guide/security/quantum-secure-cryptography-apple-devices-secc7c82e533/web">Apple Platform Security</a></td><td>Vendor</td><td>PQ3 with iOS 17.4, default in iOS 26</td></tr>
+<tr id="s33"><td>33</td><td><a href="https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf">G7 Cyber Expert Group roadmap (Jan 2026)</a></td><td>Primary</td><td>Not binding, financial sector roadmap</td></tr>
+<tr id="s34"><td>34</td><td><a href="https://www.secureworld.io/industry-news/post-quantum-roadmap-financial">SecureWorld, G7 roadmap</a></td><td>News</td><td>2030 to 2032 and 2035</td></tr>
+<tr id="s35"><td>35</td><td><a href="https://www.osfi-bsif.gc.ca/en/risks/technology-cyber-risk-management/technology-risk-bulletin/quantum-readiness-phases-timelines">OSFI, "Quantum Readiness Phases and Timelines" (Mar 2026)</a></td><td>Primary</td><td>2035</td></tr>
+<tr id="s36"><td>36</td><td><a href="https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography">European Commission, post-quantum cryptography</a></td><td>Primary</td><td>End of 2026 start, end of 2030 high risk</td></tr>
+<tr id="s37"><td>37</td><td><a href="https://a-teaminsight.com/blog/quantum-readiness-in-q4-2026-current-regulatory-guidance/">A-Team Insight, quantum readiness Q4 2026</a></td><td>News</td><td>EBA survey, Bank of England</td></tr>
+<tr id="s38"><td>38</td><td><a href="https://www.mastercard.com/us/en/news-and-trends/press/2026/november/quantum-readiness-post-quantum-cybersecurity.html">Mastercard, Quantum Advisory Practice (Nov 18, 2026)</a></td><td>Vendor</td><td>Launch</td></tr>
+<tr id="s39"><td>39</td><td><a href="https://www.mastercard.com/ie/en/news-and-trends/stories/2025/what-is-post-quantum-cryptography.html">Mastercard, "What is post-quantum cryptography?" (Oct 2025)</a></td><td>Vendor</td><td>10 to 20 years</td></tr>
+<tr id="s40"><td>40</td><td><a href="https://postquantum.com/post-quantum/payments-quantum-pqc/">PostQuantum, payments</a></td><td>Analysis</td><td>Chip card migration</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:24px;background:#0a0907}
+footer .wrap{padding-block:28px 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font:500 14px/1.5 Archivo,sans-serif;color:var(--mute)}
+footer a{color:var(--ink2)}
+</style>
+<footer><div class="wrap">
+<span>Last updated December 9, 2026 · Version 1.0 · License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+<span><a href="https://github.com/VeritasPlaybook/playbook">Veritas Playbook</a>. My own views, not my employer's.</span>
+</div></footer>
+
+<script>
+{
+const rows=document.querySelectorAll('table.stack');
+for(const t of rows){const heads=[...t.querySelectorAll('thead th')].map(h=>h.textContent);for(const tr of t.querySelectorAll('tbody tr')){[...tr.children].forEach((td,i)=>{td.dataset.l=heads[i]||''})}}
+}
+</script>
+</body>
+</html>
