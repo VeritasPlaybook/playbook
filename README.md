@@ -38,6 +38,7 @@ Workflow for turning Obsidian, Claude, and the Model Context Protocol (MCP) into
 ### [Concepts](./concepts/)
 Research and ideas I'm exploring, each as a standalone, fully sourced page.
 
+- [Can two transcribers beat one?](https://veritasplaybook.github.io/playbook/concepts/two-transcribers/) A small white paper on whether a second model and an AI judge beat one good transcriber
 - [Can AI break crypto?](https://veritasplaybook.github.io/playbook/concepts/quantum-ai-crypto/) What's real, what's rumour, and what it means for banks and your messages
 - [Interlocking](https://veritasplaybook.github.io/playbook/concepts/interlocking/) How AI agents working for different teams can share without colliding
 
