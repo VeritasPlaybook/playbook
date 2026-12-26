@@ -200,7 +200,7 @@ When you are 20 turns deep, the AI starts losing the thread on what version of w
 
 What I got out of this build and that I can share with you:
 
-- [`Brain Dashboard - Shareable.html`](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/cyberbrain-deepdives/Brain%20Dashboard%20-%20Shareable.html): same as v3 but with all personal data scrubbed (generic project, people, and task names) so it can be shared publicly. This is the file linked from Step 8 of the main guide.
+- [`Brain Dashboard - Shareable.html`](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/cyberbrain-deepdives/Brain_Dashboard_Shareable.html): same as v3 but with all personal data scrubbed (generic project, people, and task names) so it can be shared publicly. This is the file linked from Step 8 of the main guide.
 
 Features that ended up in the final cut:
 
@@ -272,7 +272,7 @@ That is it. The simplicity is intentional. Fewer tool dependencies means fewer f
 
 The `Brain Dashboard - Shareable.html` file is the starter template linked from Step 8 of the main guide. It is the same as v3 but with all personal data scrubbed, so you can use it as a starting point without seeing my actual stuff.
 
-1. Download [`Brain Dashboard - Shareable.html`](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/cyberbrain-deepdives/Brain%20Dashboard%20-%20Shareable.html) from the repo to your computer (save it somewhere you can find again, like your Downloads folder).
+1. Download [`Brain Dashboard - Shareable.html`](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/cyberbrain-deepdives/Brain_Dashboard_Shareable.html) from the repo to your computer (save it somewhere you can find again, like your Downloads folder).
 2. Open the Claude Desktop app and switch to Cowork mode.
 3. Open the Cowork project that is already connected to your Obsidian vault (the one you set up in Step 2 of the main guide). If you do not have one yet, set that up first or the dashboard will not have any data to read.
 4. Drag the HTML file into the chat window and type: "Use this HTML to build me a task dashboard as a Cowork artifact."

@@ -2,6 +2,10 @@
 
 Mental models for better choices.
 
+## Published
+
+- [The 2026 Frontier Model Guide](./The-2026-Frontier-Model-Guide.md)
+
 ## Currently Thinking About
 
 - Systematic decision-making approaches

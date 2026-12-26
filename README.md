@@ -22,7 +22,8 @@ Workflow for turning Obsidian, Claude, and the Model Context Protocol (MCP) into
 
 - **Main guide:** [Building a Cyberbrain](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Building%20a%20Cyberbrain.md)
 
-### AI-Powered Workflows
+### [AI-Powered Workflows](./ai-powered-workflows/)
+- [Deep Research skill (v2): install it in Claude](https://github.com/VeritasPlaybook/playbook/tree/main/ai-powered-workflows/Skills/deep-research)
 - [The context prompt that will revolutionize your workflow](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/The%20context%20prompt%20that%20will%20revolutionize%20your%20workflow.md)
 - [Quick Reference Guide - 7 Phase Manual Deep Research Workflow](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Quick%20Reference%20Guide%20-%207%20Phase%20Manual%20Deep%20Research%20Workflow.md)
 - [A Practical RLM-Inspired Workflow for Deep Research with AI](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/A%20Practical%20RLM-Inspired%20Workflow%20for%20Deep%20Research%20with%20AI.md) (Recursive Language Model inspired)
@@ -32,7 +33,7 @@ Workflow for turning Obsidian, Claude, and the Model Context Protocol (MCP) into
 ### Applications of AI for Compliance/Payments/Anti-fraud from a Product Manager (PM) perspective
 - [Beyond Black Boxes - A PM’s Guide to the Next Generation of Compliance AI](https://github.com/VeritasPlaybook/playbook/blob/main/ai-payments-compliance-fraud-PM/Beyond%20Black%20Boxes%20-%20A%20PM%E2%80%99s%20Guide%20to%20the%20Next%20Generation%20of%20Compliance%20AI.md)
 
-### Frameworks
+### [Frameworks](./frameworks/)
 - [The 2026 Frontier Model Guide](https://github.com/VeritasPlaybook/playbook/blob/main/frameworks/The-2026-Frontier-Model-Guide.md)
 
 ### [Concepts](./concepts/)

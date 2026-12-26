@@ -470,7 +470,7 @@ This work is licensed under [Creative Commons Attribution 4.0 International (CC 
 If you use or adapt this guide, please include:
 
 Based on "The 2026 Frontier Model Playbook" by VeritasPlaybook
-Original: [https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/The%202026%20Frontier%20Model%20Playbook.md](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/The%202026%20Frontier%20Model%20Playbook.md)
+Original: [https://github.com/VeritasPlaybook/playbook/blob/main/frameworks/The-2026-Frontier-Model-Guide.md](https://github.com/VeritasPlaybook/playbook/blob/main/frameworks/The-2026-Frontier-Model-Guide.md)
 License: CC BY 4.0
 
 ---
