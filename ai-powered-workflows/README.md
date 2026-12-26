@@ -3,6 +3,8 @@
 Practical ways to work with AI tools.
 
 ## Guides
+- [Start Here: Claude From Scratch](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Start%20Here%20-%20Claude%20From%20Scratch.md)
+- [Working With Claude: Closing the Loop](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Working%20With%20Claude%20-%20Closing%20the%20Loop.md)
 - [AI Workflow for Resumes That Actually Land](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/AI%20Workflow%20for%20Resumes%20That%20Actually%20Land.md)
 - [Building a Cyberbrain](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Building%20a%20Cyberbrain.md)
 - [Deep Research skill (v2): install it in Claude](https://github.com/VeritasPlaybook/playbook/tree/main/ai-powered-workflows/Skills/deep-research)

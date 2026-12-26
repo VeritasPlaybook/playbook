@@ -61,11 +61,7 @@ Claude is four places you can work, plus one container that they sit inside. If 
 
 **Design** is the visual room: decks, one-pagers, prototypes, layouts. You iterate on a canvas instead of a transcript.
 
-> **Deep dive:** [Code and Design in practice](./claude-loop-deepdives/06-code-and-design.md), including what I have actually shipped with each and where the seams are.
-
 **Projects** are the container, and this is where most maps go wrong by listing Projects as a fifth surface. It is not a place you work. It is a folder that holds reference material, standing instructions, and a set of related conversations. Chat and Cowork both run inside projects. Claude Code uses a file called `CLAUDE.md` for the same purpose. Design does not use projects at all.
-
-> **Deep dive:** [Projects and threads](./claude-loop-deepdives/01-projects-and-threads.md), including size limits, when to start a new project versus a new thread, and what project knowledge actually is.
 
 Underneath all of it sit four layers you can adjust. Most people never touch any of them.
 
@@ -147,7 +143,7 @@ Then you put that summary into project knowledge, where the next thread will see
 That is it. Open, work, close, write back. Thirty seconds at the end of each thread, and the project gets smarter every time instead of staying frozen at whatever you uploaded on day one.
 
 > **How I actually do it**
-> I have this as a saved skill so I do not have to remember the wording. I type three words and it runs. The exact skill is in the [skills library](./claude-loop-deepdives/04-skills-library.md) and you are welcome to it.
+> I have this as a saved skill so I do not have to remember the wording. I type three words and it runs.
 
 ---
 
@@ -228,8 +224,6 @@ That last one is a better signal than people give it credit for. If you have los
 > **How I actually do it**
 > I ask "do you have enough context to keep going, or should we hand off?" and I ask it before I need to, not after. The tell that you waited too long is that the handoff note itself comes back thin. A degraded thread writes a degraded summary, which is a genuinely annoying way to lose work.
 
-> **Deep dive:** [Context and handoffs](./claude-loop-deepdives/02-context-and-handoffs.md), with the full handoff prompt, what the research actually shows, and the difference between a handoff and a close.
-
 ---
 
 # Making It Yours
@@ -255,8 +249,6 @@ This changes the shape of every interaction you have. Instead of getting a confi
 
 > **Related guide:** I wrote about this pattern in detail in [The context prompt that will revolutionize your workflow](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/The%20context%20prompt%20that%20will%20revolutionize%20your%20workflow.md). It works with every model, not just Claude.
 
-> **Deep dive:** [Custom instructions](./claude-loop-deepdives/03-custom-instructions.md), covering all three levels, what happens when they conflict, and the instructions I actually run.
-
 ## Skills
 
 A skill is a folder with a file in it that says "when I ask for X, here is how to do it." Claude loads it only when it is relevant, so having twenty skills does not slow anything down.
@@ -268,8 +260,6 @@ Good: `Turns raw meeting notes into a structured summary. Use whenever the user 
 
 The practical rule for when something becomes a skill: the third time you type roughly the same instructions, stop and make it a skill.
 
-> **Deep dive:** [The skills library](./claude-loop-deepdives/04-skills-library.md), with three of mine as copy-paste files, the file format, and a prompt that gets Claude to write a skill for you from scratch.
-
 ## Connectors
 
 A connector plugs Claude into a system you already use: Google Drive, Gmail, Slack, GitHub, Notion, and a few hundred others. Underneath it is the Model Context Protocol (MCP), an open standard for letting AI models talk to outside tools.
@@ -278,13 +268,9 @@ The important safety property: Claude inherits your permissions. It cannot see a
 
 The important performance property: every active connector costs context, all the time. Past about ten of them you should switch tool access from automatic to on demand, or you are paying for reach you are not using.
 
-> **Deep dive:** [Connectors and MCP](./claude-loop-deepdives/05-connectors-and-mcp.md).
-
 ## Picking a model
 
 Worth thirty seconds, not worth an afternoon. Short version of what I do: a mid-tier model handles most work, I escalate for genuine judgment calls, and I drop to a cheap fast model for anything that is really just fetching and following instructions. The most useful lever is usually not which model but how much effort you tell it to spend.
-
-> **Deep dive:** [Picking a model](./claude-loop-deepdives/07-picking-a-model.md), current as of August 2026, including what I use as a daily driver and why I almost never reach for the top of the range in knowledge work.
 
 ---
 
@@ -312,20 +298,6 @@ This is part of a series. Each one stands alone, and they compound.
 - **[AI Workflow for Resumes That Actually Land](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/AI%20Workflow%20for%20Resumes%20That%20Actually%20Land.md)** - the same project-plus-skills pattern applied to one specific job
 - **[A Practical RLM-Inspired Workflow for Deep Research with AI](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/A%20Practical%20RLM-Inspired%20Workflow%20for%20Deep%20Research%20with%20AI.md)** - a seven phase research method that leans hard on threads as units of work
 - **[The 2026 Frontier Model Guide](https://github.com/VeritasPlaybook/playbook/blob/main/frameworks/The-2026-Frontier-Model-Guide.md)** - choosing between vendors rather than between Claude models
-
----
-
-# The Deep Dives
-
-| Guide | What it covers |
-|---|---|
-| [Projects and threads](./claude-loop-deepdives/01-projects-and-threads.md) | What project knowledge actually is, size limits, new project versus new thread |
-| [Context and handoffs](./claude-loop-deepdives/02-context-and-handoffs.md) | Tokens in plain language, the research, the full handoff prompt |
-| [Custom instructions](./claude-loop-deepdives/03-custom-instructions.md) | Three levels, precedence, and the instructions I run |
-| [The skills library](./claude-loop-deepdives/04-skills-library.md) | Three copy-paste skills, the file format, and how to write your own |
-| [Connectors and MCP](./claude-loop-deepdives/05-connectors-and-mcp.md) | What MCP is, adding connectors, the context cost |
-| [Code and Design in practice](./claude-loop-deepdives/06-code-and-design.md) | What I have shipped with each, and where the seams are |
-| [Picking a model](./claude-loop-deepdives/07-picking-a-model.md) | The current lineup, effort levels, and my daily driver |
 
 ---
 

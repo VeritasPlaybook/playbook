@@ -23,6 +23,8 @@ Workflow for turning Obsidian, Claude, and the Model Context Protocol (MCP) into
 - **Main guide:** [Building a Cyberbrain](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Building%20a%20Cyberbrain.md)
 
 ### [AI-Powered Workflows](./ai-powered-workflows/)
+- [Start Here: Claude From Scratch](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Start%20Here%20-%20Claude%20From%20Scratch.md)
+- [Working With Claude: Closing the Loop](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Working%20With%20Claude%20-%20Closing%20the%20Loop.md)
 - [Deep Research skill (v2): install it in Claude](https://github.com/VeritasPlaybook/playbook/tree/main/ai-powered-workflows/Skills/deep-research)
 - [The context prompt that will revolutionize your workflow](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/The%20context%20prompt%20that%20will%20revolutionize%20your%20workflow.md)
 - [Quick Reference Guide - 7 Phase Manual Deep Research Workflow](https://github.com/VeritasPlaybook/playbook/blob/main/ai-powered-workflows/Quick%20Reference%20Guide%20-%207%20Phase%20Manual%20Deep%20Research%20Workflow.md)
