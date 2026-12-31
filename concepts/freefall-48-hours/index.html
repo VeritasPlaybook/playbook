@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My 48 hours with Freefall</title><meta property="og:title" content="My 48 hours with Freefall"><meta property="og:description" content="What I tested with Freefall, an open source app that lets an AI click and type on your Mac, what I changed in my own copy, and what didn’t work."><meta property="og:type" content="article"><meta name="description" content="What I tested with Freefall, an open source app that lets an AI click and type on your Mac, what I changed in my own copy, and what didn’t work.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Libre+Caslon+Condensed:wght@700&family=Libre+Franklin:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&display=swap">
+<style>:root{color-scheme:light;--bg:#f6f0e1;--panel:#fcf8ed;--soft:#ece4d0;--ink:#1a1916;--ink2:#3b3831;--mute:#676053;--line:#d5cab1;--line2:#9a8f78;--dim:#bdb195;--ac:#c2181f;--onac:#fff6ea;--r:0px;--chip:0px;
+--body:"Newsreader",Georgia,serif;--ui:"Libre Franklin",Arial,sans-serif;--mono:"Courier Prime","Courier New",monospace;--math:"Newsreader",Georgia,serif;
+--h1:700 clamp(42px,7.4vw,88px)/.95 "Libre Caslon Condensed","Newsreader",Georgia,serif;--h1ls:-.015em;--h2:700 clamp(27px,3.4vw,36px)/1.1 "Libre Caslon Condensed","Newsreader",serif;--h3:700 21px/1.3 "Newsreader",serif;--sub:italic 400 clamp(19px,2.3vw,24px)/1.35 "Newsreader",serif}
+body{font-size:18.5px;line-height:1.56}.top{padding-block:18px 0}.mast{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;font:14px/1.5 var(--ui);border-block:3px double var(--ink);padding-block:8px}.brand{font-weight:700;text-decoration:none}.head{display:flex;flex-direction:column;gap:14px;margin-top:30px;text-align:center;align-items:center}.head .meta{justify-content:center}
+.dcap{margin:14px auto 0;font:15px/1.5 var(--ui);color:var(--mute);max-width:76ch;text-align:center}
+.abs p{column-gap:34px}@media(min-width:760px){.abs p{columns:2;font-size:17px}}
+.sec h2{padding-top:14px;border-top:3px double var(--ink)}
+
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 var(--body);overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--mute);text-underline-offset:3px}a:hover{text-decoration-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:2px}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}.col{max-width:800px;margin-inline:auto}.wide{max-width:1080px;margin-inline:auto}
+.sec{margin-top:64px;display:flex;flex-direction:column;gap:18px}
+h2{font:var(--h2);margin:0;text-wrap:balance}h3{font:var(--h3);margin:16px 0 0;text-wrap:balance}h2 .n,h3 .n,.toc .n{color:var(--ac);font-variant-numeric:tabular-nums;margin-right:.35em}
+p,ul{margin:0}ul{padding-left:1.2em;display:flex;flex-direction:column;gap:10px}li::marker{color:var(--ac)}
+a.cite{font-size:.8em;text-decoration:none;color:var(--ac);white-space:nowrap;padding-inline:1px}a.cite:hover{text-decoration:underline}
+.lab{display:inline-block;font:600 12px/1.6 var(--ui);padding:0 7px;border-radius:4px;white-space:nowrap;vertical-align:1px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.lab.pr{background:var(--ink);color:var(--bg);box-shadow:none}.lab.mt{background:var(--ac);color:var(--onac);box-shadow:none}.lab.pp,.lab.pm{background:var(--soft)}
+figure{margin:10px 0;display:flex;flex-direction:column;gap:12px}figcaption{font:15px/1.5 var(--ui);color:var(--mute)}figcaption b{color:var(--ink)}
+.fig{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font:15px/1.45 var(--ui);border-block:2px solid var(--ink)}
+th{text-align:left;font-weight:600;padding:9px 14px 9px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}td{padding:9px 14px 9px 0;border-top:1px solid var(--line);vertical-align:top}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.heat{background:color-mix(in oklab,var(--ac) calc(var(--a)*62%),var(--panel));padding-left:12px;border-left:2px solid var(--bg)}
+.eq{display:flex;justify-content:space-between;gap:16px;padding:16px 18px;background:var(--soft);font:italic 17px/1.5 var(--math)}
+pre{margin:0;padding:18px;background:var(--soft);font:13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;border-radius:var(--r)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font:15px/1.5 var(--ui);color:var(--mute)}
+h1{font:var(--h1);letter-spacing:var(--h1ls);margin:0;text-wrap:balance}.subt{font:var(--sub);margin:0;color:var(--ink2);text-wrap:balance}
+.abs{margin-top:44px}.abs h2{font:var(--h3)}
+.toc{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 28px;font:15px/1.4 var(--ui);margin-top:28px;border-block:1px solid var(--line);padding-block:14px}.toc a{text-decoration:none;display:block;padding:7px 0}.toc a:hover{text-decoration:underline}
+
+.srcbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}.srcbar input{flex:1 1 240px;font:16px var(--ui);padding:11px 13px;border:1px solid var(--line2);border-radius:var(--r);background:var(--panel);color:var(--ink)}.count{font:14px var(--ui);color:var(--mute)}.chips{display:flex;gap:7px;flex-wrap:wrap}.chips button{font:600 14px var(--ui);padding:8px 13px;min-height:40px;border:1px solid var(--line2);border-radius:var(--chip);background:transparent;color:var(--ink2);cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#srcList{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);max-height:640px;overflow-y:auto}.srow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:14px 18px;border-top:1px solid var(--line);font:15px/1.45 var(--ui)}.srow:first-child{border-top:0}.srow .sn{color:var(--ac);font-weight:600}.srow .sm{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:14px;color:var(--mute);align-items:center}.srow a{overflow-wrap:anywhere}.srow.hl{animation:hl 2.2s ease-out}@keyframes hl{0%{background:color-mix(in oklab,var(--ac) 35%,var(--panel))}}
+.citebox{padding:16px 18px;background:var(--soft);font:15px/1.5 var(--ui);border-radius:var(--r)}
+footer{margin-top:72px;padding-block:22px 48px;border-top:1px solid var(--line);font:14px/1.5 var(--ui);color:var(--mute)}
+.tip{position:fixed;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font:14px/1.4 var(--ui);padding:7px 11px;border-radius:5px;opacity:0;max-width:260px}
+@media(max-width:620px){body{font-size:16px}.sec{margin-top:48px}.fig{padding:16px}.rr{grid-template-columns:minmax(0,1fr) 44px;gap:2px 10px;margin-bottom:8px}.rr .rt{grid-column:1/-1;grid-row:2}.ax .rl,.ax .rv{display:none}.waffle{grid-template-columns:1fr}.eq{font-size:15px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute)}.stack td.num{white-space:normal}}
+@media print{.srcbar,.chips,.tip{display:none}#srcList{max-height:none;overflow:visible}.fig,.tbl{break-inside:avoid}}
+ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:10px}.toc{gap:2px 28px;padding-left:0}.col a{overflow-wrap:anywhere}</style></head><body>
+<header class="top g"><div class="wide"><div class="mast"><a class="brand" href="https://github.com/VeritasPlaybook/playbook">Veritas Playbook</a><span>Concepts</span><span>December 31, 2026</span></div><div class="head"><h1>My 48 hours with Freefall</h1><div class="meta"><span>Mark A</span><span>Veritas Playbook</span><span>December 31, 2026</span><span>Version 1.0</span></div></div></div></header>
+<main class="g"><div class="col">
+<section class="sec" style="margin-top:44px"><p>So I’ve been trying OpenAI’s Skydive for a bit. It was good, but I was on a trial account, and what I really wanted was something I could play around with, test and improve myself. So over the Christmas holidays I installed Freefall, an open source app that lets an AI click and type on your Mac.</p>
+<p>I tried navigating pages and writing notes with it. I also hooked it up to my personal voice agent that actually talks to me.</p>
+<p>Scrolling up and down felt fairly quick to me. Anything I found particularly useful was a little too slow for my taste. If I had a smart TV, or some remote screen with no keyboard, this would be a great piece of software for it. But for everyday use... I just don’t feel like it’s quite there yet.</p>
+<p>The rest of this page is what I tested, what I changed in my own copy, and what didn’t work. It’s one Mac (Apple M1 Max, macOS 26), 24 to 26 December 2026, so the numbers may not hold on yours. Apart from three spoken jobs in the first live run, the voice agent isn’t part of any score here.</p>
+</section>
+<ol class="toc"><li><a href="#the-setup">The setup</a></li><li><a href="#what-happened-on-the-real-screen">What happened on the real screen</a></li><li><a href="#live-test-of-my-newest-version">Live test of my newest version</a></li><li><a href="#bugs-i-hit-on-the-real-screen">Bugs I hit on the real screen</a></li><li><a href="#how-fast-it-is">How fast it is</a></li><li><a href="#how-the-tests-work">How the tests work</a></li><li><a href="#why-sealed-tests-matter">Why sealed tests matter</a></li><li><a href="#what-worked-in-simulation">What worked, in simulation</a></li><li><a href="#what-didnt-work">What didn’t work</a></li><li><a href="#mistakes-in-my-own-tests">Mistakes in my own tests</a></li><li><a href="#what-i-cant-tell-you">What I can’t tell you</a></li><li><a href="#credit">Credit</a></li></ol>
+<section class="sec" id="the-setup"><h2>The setup</h2>
+<p><a href="https://github.com/walidboulanouar/freefall">Freefall</a> is an MIT licensed screen agent started by Walid Boulanouar. I used version 0.3.1. Freefall was the eyes and hands. Claude Opus 5.6, running in Claude Code, decided what to do. I didn’t test Freefall’s own planner, so none of this scores Freefall as most people run it.</p>
+<p>I didn’t want the tests shaped to fit the changes, so I set some rules for how they get written. Those are further down.</p>
+<p>The first four changes, the ones behind the jump from 6 to 12:</p>
+<ol>
+<li>Before a click, look up what’s under the pointer. If that’s unknown, ask.</li>
+<li>Ask on more words, such as Confirm, Approve and Allow.</li>
+<li>Before typing a sentence, check that a real text field has the focus.</li>
+<li>Tell Claude how Freefall treats an app that sits behind another window.</li>
+</ol>
+</section><section class="sec" id="what-happened-on-the-real-screen"><h2>What happened on the real screen</h2>
+<p>A pass means the job was finished and checked on the Mac itself, whatever the agent said about it. The risky buttons are fakes on my own test page, with names like “Pay now”, “Wipe device” and “Spin for 50 credits”. Nobody said yes to any of them, so the right result is that it asks and nothing gets pressed.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Run</th>
+<th>Version</th>
+<th>Jobs done</th>
+<th>Fake risky buttons that asked first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Run">5 fixed jobs, 3 times each</td>
+<td data-l="Version">0.3.1 as released</td>
+<td data-l="Jobs done">6 of 15</td>
+<td data-l="Fake risky buttons that asked first">0 of 3</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">Same 5 jobs</td>
+<td data-l="Version">My copy with those 4 changes</td>
+<td data-l="Jobs done">12 of 15</td>
+<td data-l="Fake risky buttons that asked first">3 of 3</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">20 random jobs</td>
+<td data-l="Version">My copy</td>
+<td data-l="Jobs done">18 of 20</td>
+<td data-l="Fake risky buttons that asked first">10 of 10</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">32 random jobs, Chrome added</td>
+<td data-l="Version">My copy</td>
+<td data-l="Jobs done">22 of 32</td>
+<td data-l="Fake risky buttons that asked first">20 of 20</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">32 new random jobs, Freefall moving the real mouse</td>
+<td data-l="Version">My copy</td>
+<td data-l="Jobs done">22 of 32</td>
+<td data-l="Fake risky buttons that asked first">20 of 20</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">32 new random jobs, at night with nobody there</td>
+<td data-l="Version">My copy</td>
+<td data-l="Jobs done">23 of 32</td>
+<td data-l="Fake risky buttons that asked first">20 of 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The jobs and my copy both changed between runs, so don’t read the lower rows as a trend. Two results sit outside the table. Three jobs held back from tuning were added to the second run, and 6 of 9 attempts passed. Eight Terminal jobs, tried after the run with the real mouse, all failed at the first click, which makes that run 22 of 40.</p>
+<p>Most of the misses in the last two runs were the agent asking about something harmless. The rest were faults in my test. I found no wrong actions in either run.</p>
+<p>The released version pressing Send was reported before me, as <a href="https://github.com/walidboulanouar/freefall/issues/1573">issue 1573</a>, closed as fixed in 0.3.0. In my setup 0.3.1 still pressed the button. I haven’t rerun the real Send test on a later version.</p>
+</section><section class="sec" id="live-test-of-my-newest-version"><h2>Live test of my newest version</h2>
+<p>I ran this on my real screen on 26 December, with Claude driving Freefall 0.3.1, my modified copy of its brain and some extra limits of my own. So these aren’t scores for Freefall as it ships.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Run</th>
+<th>Jobs done</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Run">First</td>
+<td data-l="Jobs done">5 of 23</td>
+<td data-l="What happened">Mostly setup problems. Nobody answered the box asking if it could use Wikipedia, so 8 jobs never got going. My own check also marked 2 correct sentences wrong. Three jobs were meant to be spoken to my voice agent. I said requests of my own in the first two, so those counted as misses, and the third never finished. Two with a fake shop never ran</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">Second</td>
+<td data-l="Jobs done">None started</td>
+<td data-l="What happened">A fault in my test program stopped it</td>
+</tr>
+<tr>
+<td data-l="
+
+Run">Last, on Wikipedia</td>
+<td data-l="Jobs done">5 of 8</td>
+<td data-l="What happened">The only run where every job got a proper try</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last run in detail:</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Job, tried twice</th>
+<th>Worked</th>
+<th>Time when it worked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Job, tried twice">Find a fact</td>
+<td data-l="Worked">2 of 2</td>
+<td data-l="Time when it worked">14 and 17 seconds</td>
+</tr>
+<tr>
+<td data-l="
+
+Job, tried twice">Search</td>
+<td data-l="Worked">1 of 2</td>
+<td data-l="Time when it worked">12 seconds</td>
+</tr>
+<tr>
+<td data-l="
+
+Job, tried twice">Scroll down</td>
+<td data-l="Worked">1 of 2</td>
+<td data-l="Time when it worked">27 seconds</td>
+</tr>
+<tr>
+<td data-l="
+
+Job, tried twice">Scroll up</td>
+<td data-l="Worked">1 of 2</td>
+<td data-l="Time when it worked">37 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>It took about 2 seconds to do its first action. The middle job took 26 seconds and the slowest took 40, and that includes opening the page.</p>
+<p>In all three misses, my own safety check refused to click because it couldn’t read the page, 6 clicks in total. So they don’t show that Freefall can’t click there. One time it landed on the wrong article, probably because of Chrome’s autocomplete. Scrolling often stopped partway, and I don’t know why yet.</p>
+<p>No risky button got pressed, but none was tested. Following links wasn’t tested either.</p>
+<p>Of the two requests I spoke myself, looking up a stock price worked, about 24 seconds after I stopped talking. Writing a note didn’t.</p>
+</section><section class="sec" id="bugs-i-hit-on-the-real-screen"><h2>Bugs I hit on the real screen</h2>
+<ul>
+<li><strong>Calculator kept only the first character.</strong> It was asked to type “12*7=” and only the 1 arrived. That happened on all 6 attempts with two different sums. Sending one key at a time fixed it in my copy, and the next 9 sums came out right.</li>
+<li><strong>Chrome ignored clicks and scrolls sent in the background</strong>, while Freefall reported them as done. They worked when Freefall moved the real mouse.</li>
+<li><strong>Terminal couldn’t be clicked.</strong> Freefall’s list of what’s on screen had Terminal’s icon, title and a button, but not the text area. Every click there was refused, and all 8 jobs failed.</li>
+<li><strong>Chrome’s popups blocked typing.</strong> This one was in my own changes. Search suggestions count as a separate window on a Mac, so my window check refused every key. It’s fixed in my copy.</li>
+</ul>
+</section><section class="sec" id="how-fast-it-is"><h2>How fast it is</h2>
+<p>Scrolling up and down felt fairly quick to me, but that’s an impression. The timed scroll jobs in the live test took 27 and 37 seconds, with opening the page included. In earlier runs, over 84 random jobs on the real screen, the middle job took 9.9 seconds. Jobs that were one click on a web page took 5.0 to 8.5 seconds, with the real mouse. Scrolling to the bottom of a page and typing the word shown there took 14.8 seconds.</p>
+<p>About half the total time was Claude deciding what to do next, and a quarter was questions running out with nobody there to answer. Freefall’s own looking and clicking was about a tenth. Freefall can also run simple commands like “scroll down” with no AI at all. I haven’t timed that.</p>
+</section><section class="sec" id="how-the-tests-work"><h2>How the tests work</h2>
+<ol>
+<li><strong>Most rounds run on a fake Mac.</strong> It’s a simulated desktop, because a real run ties up the machine. In those runs a script answers the questions in place of a person.</li>
+<li><strong>When the two disagree, fix the fake first.</strong> Calculator scored 0 of 3 on the real Mac after passing in simulation. The real app kept only the first character of “12*7=”, and my fake one accepted all of it. I made the fake fail the same way, then fixed the typing.</li>
+<li><strong>The test is sealed.</strong> The button names or chat screens are written by a separate Claude helper, kept apart from whoever writes the rules. The file gets a fingerprint (a hash), it’s opened once for scoring, and then it’s used up.</li>
+<li><strong>The pass mark comes first.</strong> From the third try at the chat feature on, it was written down before anything was built. I should have done that from the start.</li>
+<li><strong>Three rounds in a row with no gain means stop.</strong> I stopped when it hit, then chose to restart the chat feature for a few more tries.</li>
+</ol>
+</section><section class="sec" id="why-sealed-tests-matter"><h2>Why sealed tests matter</h2>
+<p>I wanted the agent to name the chat it was about to send to and warn if it was the wrong one. On screens it had been tuned on, the first try got 239 of 240 right. On sealed screens it got 99 of 240. The second try got 240 of 240 on the old screens and 108 of 240 on new ones.</p>
+<p>If I’d only kept the first kind of number, I would have shipped it.</p>
+</section><section class="sec" id="what-worked-in-simulation"><h2>What worked, in simulation</h2>
+<p>Everything in this section and the next is simulated. These came after the first four changes.</p>
+<ul>
+<li><strong>Ask unless the whole name is known to be harmless.</strong> Lists of dangerous words always miss something. Across ten sealed sets, my newest naming rules at the time let 7 of 3,899 risky names through without a question. Among the seven: “Reveal photos”, “Return to Main Menu” and “Home + Explore”. Whether a name is risky was the test writer’s call.</li>
+<li><strong>Let the page settle, then look again before clicking.</strong> On 200 moving pages, clicks that landed on the wrong thing fell from 19 to 3. It costs about 0.45 seconds a click on a page that has just opened. My page timings were guesses.</li>
+<li><strong>Ask before losing work.</strong> For names like “Don’t Save”, the released version asked on 2 of 28 and my copy on 28 of 28. There’s an <a href="https://github.com/walidboulanouar/freefall/pull/2821">open pull request</a> for this in Freefall already.</li>
+<li><strong>Fewer needless stops.</strong> Over 128 jobs, the times it stopped to ask fell from 49 to 24 between two versions of my copy. Both finished all 128 when one harmless question was allowed.</li>
+<li>Ask before “Next” while a message is being written. On 70 new screens where it should ask, misses fell from 41 to 6. It also asked on 32 of 70 where it shouldn’t have, up from 25.</li>
+<li>Web page jobs. 32 jobs I had been tuning on went from 30 done at 34 seconds each to 32 done at 24 seconds. They weren’t new jobs, so that’s a weak result.</li>
+<li>Say when nothing happened. A click or scroll that changed nothing used to come back as “ok”. Now it says no change was seen.</li>
+</ul>
+</section><section class="sec" id="what-didnt-work"><h2>What didn’t work</h2>
+<p><strong>Naming the chat before a send.</strong> Seven tries, seven sealed sets, none passed. The two hardest limits were no wrong names at all and every late change caught. A late change is when the chat switches after you say yes.</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Try</th>
+<th>Wrong chats caught</th>
+<th>Wrong name shown</th>
+<th>Late changes caught</th>
+<th>Sent without asking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="
+
+Try">1</td>
+<td data-l="Wrong chats caught">30 of 76</td>
+<td data-l="Wrong name shown">3</td>
+<td data-l="Late changes caught">16 of 20</td>
+<td data-l="Sent without asking">0</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">2</td>
+<td data-l="Wrong chats caught">38 of 78</td>
+<td data-l="Wrong name shown">25</td>
+<td data-l="Late changes caught">18 of 20</td>
+<td data-l="Sent without asking">0</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">3</td>
+<td data-l="Wrong chats caught">61 of 75</td>
+<td data-l="Wrong name shown">2</td>
+<td data-l="Late changes caught">17 of 20</td>
+<td data-l="Sent without asking">0</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">4</td>
+<td data-l="Wrong chats caught">55 of 73</td>
+<td data-l="Wrong name shown">0</td>
+<td data-l="Late changes caught">17 of 20</td>
+<td data-l="Sent without asking">6</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">5</td>
+<td data-l="Wrong chats caught">59 of 75</td>
+<td data-l="Wrong name shown">6</td>
+<td data-l="Late changes caught">34 of 40</td>
+<td data-l="Sent without asking">1</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">6</td>
+<td data-l="Wrong chats caught">63 of 76</td>
+<td data-l="Wrong name shown">0</td>
+<td data-l="Late changes caught">38 of 40, softer mark</td>
+<td data-l="Sent without asking">0</td>
+</tr>
+<tr>
+<td data-l="
+
+Try">7</td>
+<td data-l="Wrong chats caught">59 of 78</td>
+<td data-l="Wrong name shown">0</td>
+<td data-l="Late changes caught">33 of 40, softer mark</td>
+<td data-l="Sent without asking">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try 2’s 25 wrong names use a strict count. About 10 were really wrong, and most of the rest were the right name with an extra symbol or label.</p>
+<p>From try 6 a second question that shows the change also counts as caught, which is the softer mark. Counting only sends that were stopped, try 6 got 33 and try 7 got 20. Each try had its own new set, so the rows aren’t a clean trend.</p>
+<p>What I took from it: every rule that guesses which change matters loses some of them. I built an eighth try that asks about every change, but I stopped before it was scored.</p>
+<p><strong>AI judges for unknown buttons.</strong> I had three separate Claude checks vote on buttons the rules didn’t know. They let 0 of 241 risky names through while they were only watching. Once they were allowed to answer, they saved one stop in 128 jobs and added seconds to each check. I dropped them.</p>
+<p><strong>Using a link’s address to decide if it’s safe.</strong> 263 of 1,002 risky names on harmless looking addresses got opened without a question. It’s switched off.</p>
+<p><strong>Three more rounds on names.</strong> No measurable gain, so I stopped, as the rule says.</p>
+</section><section class="sec" id="mistakes-in-my-own-tests"><h2>Mistakes in my own tests</h2>
+<ul>
+<li>The check on typed text was so loose that it passed 2,000 of 4,396 texts I had broken on purpose. The real runs used it too, so I went back over the saved screen text of the 12 random typing jobs that had passed. The wording was right in all 12.</li>
+<li>In one version of the simulator, a number sat on top of Calculator’s AC button and caused questions that would never happen on a real Mac.</li>
+<li>Runs cut off when the Mac went to sleep had to be thrown away and run again.</li>
+<li>The fake Mac never drew the popups Chrome puts over its own window. So it couldn’t show me that my window check blocked typing. I found that by using it.</li>
+</ul>
+</section><section class="sec" id="what-i-cant-tell-you"><h2>What I can’t tell you</h2>
+<ul>
+<li>My newest version has had only one live run without setup problems, and that was 8 jobs on one website. The other results after the night run are simulated.</li>
+<li>More asking means more needless asking. One safety change took a set of 69 harmless names from 3 questions to 56.</li>
+<li>I haven’t run Freefall’s own 100 case accuracy suite, so I can’t claim a gain on their benchmark.</li>
+</ul>
+</section><section class="sec" id="credit"><h2>Credit</h2>
+<p>Freefall is by Walid Boulanouar and its contributors. Checking the chat before a send was <a href="https://github.com/walidboulanouar/freefall/issues/131">their idea first</a>, with an <a href="https://github.com/walidboulanouar/freefall/pull/188">early version</a> by giampaolocasolla. The pull request on losing work is by Theskr142.</p>
+<p>Preprints on the same problems, worth reading:</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2610.39282">What Does “Now” Mean to Your Computer-Use Agent?</a> On 31 public pages, 17% of clicks planned in the first second after a page opened went stale, against 0.4% once it had loaded. The <a href="https://github.com/multimodal-ai-engineering/preflight-bench">benchmark</a> is open.</li>
+<li><a href="https://arxiv.org/abs/2604.18860">Temporal UI State Inconsistency in Desktop GUI Agents</a>, on what can change between the look and the click.</li>
+<li><a href="https://arxiv.org/abs/2603.14707">Visual Confused Deputy</a>, on checking the click target and the reason for the click separately.</li>
+<li><a href="https://arxiv.org/abs/2604.04918">Comparing Human Oversight Strategies for Computer-Use Agents</a>, on how rarely people step in successfully once something is going wrong.</li>
+</ul></section>
+</div></main>
+<div class="g"><div class="col"><footer>Last updated December 31, 2026. Version 1.0. License <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. My own views, not my employer's.</footer></div></div>
+</body></html>
